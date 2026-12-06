@@ -1,0 +1,67 @@
+Settings	设置	設定	設定	Paramètres	Einstellungen	設定	설정	Configuración	Settings
+Resource monitor	资源监控	資源監察	資源監視器	Moniteur de ressources	Ressourcenmonitor	リソースモニター	리소스 모니터	Monitor de recursos	Resource monitor
+Background transparency	背景透明度（%）	背景透明度（%）	背景透明度（%）	Transparence du fond (%)	Hintergrundtransparenz (%)	背景の透明度（%）	배경 투명도 (%)	Transparencia del fondo (%)	Background transparency (%)
+Minimize	最小化	最小化	最小化	Réduire	Minimieren	最小化	최소화	Minimizar	Minimize
+Maximize / restore	最大化或还原	最大化／還原	最大化／還原	Agrandir ou restaurer	Maximieren / Wiederherstellen	最大化／元に戻す	최대화 / 복원	Maximizar o restaurar	Maximize / restore
+Hide to tray	收起到托盘	縮至通知區域	縮小至通知區域	Masquer dans la zone de notification	Im Infobereich ausblenden	通知領域に格納	트레이로 숨기기	Ocultar en la bandeja	Hide to tray
+Mute notifications	关闭提示	暫停通知	暫停通知	Couper les alertes	Meldungen stummschalten	通知を停止	알림 끄기	Silenciar avisos	Mute notifications
+Unmute notifications	恢复提示	恢復通知	繼續接收通知	Réactiver les alertes	Meldungen aktivieren	通知を再開	알림 켜기	Activar avisos	Unmute notifications
+GPUs	显卡	顯示卡	顯示卡	GPU	GPUs	GPU	GPU	GPU	GPUs
+Storage	硬盘空间	磁碟空間	磁碟空間	Stockage	Speicherplatz	ストレージ	저장 공간	Almacenamiento	Storage
+Refresh GPUs	立即查询显卡	立即更新顯示卡資料	立即更新顯示卡資訊	Actualiser les GPU	GPUs aktualisieren	GPU を更新	GPU 새로 고침	Actualizar GPU	Refresh GPUs
+Refresh storage	立即查询硬盘	立即更新磁碟資料	立即更新磁碟資訊	Actualiser le stockage	Speicher aktualisieren	ストレージを更新	저장 공간 새로 고침	Actualizar discos	Refresh storage
+Waiting	等待采样	等候取樣	等候取樣	En attente	Warte auf Daten	取得待ち	수집 대기 중	Esperando datos	Waiting
+Idle	空闲	閒置	閒置	Libre	Frei	空き	유휴	Libre	Idle
+Mount / type	挂载点 / 类型	掛載點／類型	掛載點／類型	Montage / type	Mountpunkt / Typ	マウント／種類	마운트 / 유형	Montaje / tipo	Mount / type
+Available	可用空间	可用空間	可用空間	Disponible	Verfügbar	空き容量	사용 가능	Disponible	Available
+Used / total	已用 / 总容量	已用／總容量	已使用／總容量	Utilisé / total	Belegt / gesamt	使用量／合計	사용량 / 전체	Usado / total	Used / total
+Usage	使用率	使用率	使用率	Occupation	Belegung	使用率	사용률	Uso	Usage
+Users	进程账号	程序用戶	處理程序帳戶	Utilisateurs	Benutzer	ユーザー	사용자	Usuarios	Users
+VRAM used	已用显存	已用顯示記憶體	顯示記憶體用量	Mémoire GPU utilisée	VRAM belegt	使用中の VRAM	VRAM 사용량	VRAM usada	VRAM used
+Utilization	利用率	使用率	使用率	Utilisation	Auslastung	稼働率	이용률	Utilización	Utilization
+Unknown	未知	不詳	未知	Inconnu	Unbekannt	不明	알 수 없음	Desconocido	Unknown
+In use	已占用	使用中	使用中	Occupé	Belegt	使用中	사용 중	En uso	In use
+Pending	待确认	有待確認	待確認	À confirmer	Unbestätigt	確認中	확인 중	Por confirmar	Pending
+Query failed	查询失败	未能取得資料	無法取得資料	Échec de la requête	Abfrage fehlgeschlagen	取得失敗	조회 실패	Error de consulta	Query failed
+Partial disk data	部分挂载点查询失败	未能讀取部分掛載點	無法讀取部分掛載點	Certains volumes sont indisponibles	Einige Volumes sind nicht erreichbar	一部のマウントを取得できません	일부 볼륨 조회 실패	Algunos volúmenes no responden	Partial disk data
+Ready	已更新	已更新	已更新	À jour	Aktuell	更新済み	업데이트됨	Actualizado	Ready
+Repair storage	修复硬盘查询	修復磁碟查詢	修復磁碟查詢	Réparer le stockage	Speicherabfrage reparieren	ストレージ取得を修復	저장 공간 조회 복구	Reparar consulta de discos	Repair storage
+Install / repair	安装 / 修复采样	安裝／修復收集程式	安裝／修復收集程式	Installer / réparer la collecte	Sammler installieren / reparieren	収集機能を導入／修復	수집기 설치 / 복구	Instalar / reparar el agente	Install / repair
+Refresh	立即查询	立即更新	立即更新	Actualiser	Aktualisieren	今すぐ更新	새로 고침	Actualizar	Refresh
+No servers configured	尚未配置服务器	尚未設定伺服器	尚未設定伺服器	Aucun serveur configuré	Keine Server eingerichtet	サーバーが未設定です	등록된 서버가 없습니다	Sin servidores configurados	No servers configured
+Open Settings to add your first SSH server.	打开设置，添加你的第一台 SSH 服务器。	開啟「設定」，加入第一部 SSH 伺服器。	開啟「設定」，新增第一台 SSH 伺服器。	Ouvrez les paramètres pour ajouter votre premier serveur SSH.	Fügen Sie unter Einstellungen Ihren ersten SSH-Server hinzu.	設定から最初の SSH サーバーを追加してください。	설정에서 첫 SSH 서버를 추가하세요.	Abra Configuración para añadir su primer servidor SSH.	Open Settings to add your first SSH server.
+New server	新服务器	新伺服器	新增伺服器	Nouveau serveur	Neuer Server	新規サーバー	새 서버	Nuevo servidor	New server
+Display name	显示名称	顯示名稱	顯示名稱	Nom affiché	Anzeigename	表示名	표시 이름	Nombre visible	Display name
+Host or SSH alias	IP 地址、IP:端口或 SSH 别名	IP 位址、IP:連接埠或 SSH 別名	IP 位址、IP:連接埠或 SSH 別名	Adresse IP, IP:port ou alias SSH	IP-Adresse, IP:Port oder SSH-Alias	IP アドレス、IP:ポート、SSH エイリアス	IP 주소, IP:포트 또는 SSH 별칭	Dirección IP, IP:puerto o alias SSH	IP address, IP:port or SSH alias
+User (optional)	用户名（可选）	用戶名稱（可留空）	使用者名稱（選填）	Utilisateur (facultatif)	Benutzer (optional)	ユーザー名（任意）	사용자 이름 (선택)	Usuario (opcional)	User (optional)
+Port (optional)	端口（留空沿用 SSH 配置）	連接埠（留空即沿用 SSH 設定）	連接埠（留白以沿用 SSH 設定）	Port (vide pour utiliser la configuration SSH)	Port (leer für SSH-Vorgabe)	ポート（空欄で SSH 設定を使用）	포트 (비우면 SSH 설정 사용)	Puerto (en blanco para usar SSH)	Port (optional)
+Private key file (optional)	私钥文件路径（可选）	私鑰檔案路徑（可留空）	私密金鑰檔案路徑（選填）	Fichier de clé privée (facultatif)	Private Schlüsseldatei (optional)	秘密鍵ファイル（任意）	개인 키 파일 (선택)	Archivo de clave privada (opcional)	Private key file (optional)
+Known hosts file (optional)	已知主机文件路径（可选）	已知主機檔案路徑（可留空）	已知主機檔案路徑（選填）	Fichier des hôtes connus (facultatif)	Datei bekannter Hosts (optional)	既知のホストのファイル（任意）	알려진 호스트 파일 (선택)	Archivo de hosts conocidos (opcional)	Known hosts file (optional)
+Language	语言	語言	語言	Langue	Sprache	言語	언어	Idioma	Language
+Start at Windows sign-in	登录 Windows 时启动	登入 Windows 時啟動	登入 Windows 時自動啟動	Lancer à l’ouverture de session Windows	Bei Windows-Anmeldung starten	Windows サインイン時に起動	Windows 로그인 시 시작	Iniciar al entrar en Windows	Start at Windows sign-in
+GPU interval (seconds)	显卡刷新间隔（秒）	顯示卡更新間隔（秒）	顯示卡更新間隔（秒）	Intervalle GPU (secondes)	GPU-Intervall (Sekunden)	GPU の更新間隔（秒）	GPU 갱신 간격 (초)	Intervalo de GPU (segundos)	GPU interval (seconds)
+Disk interval (seconds)	硬盘刷新间隔（秒）	磁碟更新間隔（秒）	磁碟更新間隔（秒）	Intervalle des disques (secondes)	Datenträgerintervall (Sekunden)	ディスクの更新間隔（秒）	디스크 갱신 간격 (초)	Intervalo de discos (segundos)	Disk interval (seconds)
+Servers	服务器	伺服器	伺服器	Serveurs	Server	サーバー	서버	Servidores	Servers
+Add	添加	加入	新增	Ajouter	Hinzufügen	追加	추가	Añadir	Add
+Remove	移除	移除	移除	Retirer	Entfernen	削除	제거	Quitar	Remove
+Browse	选择私钥文件	選擇私鑰檔案	選取私密金鑰檔案	Choisir la clé	Schlüssel wählen	鍵を選択	키 선택	Elegir clave	Browse
+Cancel	取消	取消	取消	Annuler	Abbrechen	キャンセル	취소	Cancelar	Cancel
+Save	保存	儲存	儲存	Enregistrer	Speichern	保存	저장	Guardar	Save
+Test notification	测试通知	測試通知	測試通知	Tester les notifications	Testbenachrichtigung	テスト通知	알림 테스트	Probar notificación	Test notification
+Exit	退出	結束程式	結束程式	Quitter	Beenden	終了	종료	Salir	Exit
+Timed out	连接超时	連線逾時	連線逾時	Délai dépassé	Zeitüberschreitung	タイムアウト	시간 초과	Tiempo de espera agotado	Timed out
+Stale	数据已过期	資料已過時	資料已過期	Données périmées	Veraltete Daten	データが古くなっています	오래된 데이터	Datos desactualizados	Stale
+Install required	请点击“安装 / 修复采样”初始化	請按「安裝／修復收集程式」開始收集資料。	請按一下「安裝／修復收集程式」以開始收集資料。	Cliquez sur Installer / réparer la collecte.	Bitte den Sammler installieren.	収集機能を導入してください。	수집기를 설치하세요.	Pulse Instalar / reparar el agente.	Install required
+summary	{0}/{1} 台服务器在线 · {2} 张显卡空闲	{0}/{1} 部伺服器在線 · {2} 張顯示卡閒置	{0}/{1} 台伺服器已連線 · {2} 張顯示卡閒置	{0}/{1} serveurs en ligne · {2} GPU libres	{0}/{1} Server online · {2} GPUs frei	{0}/{1} 台オンライン · 空き GPU {2} 枚	서버 {0}/{1}대 온라인 · 유휴 GPU {2}개	{0}/{1} servidores en línea · {2} GPU libres	{0}/{1} servers online · {2} GPUs idle
+idleAlert	连续两次采样确认空闲的显卡：{0}	連續兩次取樣確認以下顯示卡閒置：{0}	連續兩次取樣確認下列顯示卡閒置：{0}	GPU libres après deux relevés : {0}	In zwei Messungen freie GPUs: {0}	2 回の取得で空きを確認した GPU：{0}	두 번 연속 유휴 상태인 GPU: {0}	GPU libres tras dos muestras: {0}	Idle GPUs after two samples: {0}
+invalid	请检查名称、地址、用户名、端口（1–65535）和文件路径。	請檢查名稱、主機位址、用戶名稱、連接埠（1–65535）及檔案路徑。	請檢查名稱、主機位址、使用者名稱、連接埠（1–65535）及檔案路徑。	Vérifiez le nom, l’hôte, l’utilisateur, le port (1–65535) et les chemins.	Name, Host, Benutzer, Port (1–65535) und Dateipfade prüfen.	名前、ホスト、ユーザー、ポート（1～65535）、ファイルパスを確認してください。	이름, 호스트, 사용자, 포트(1–65535), 파일 경로를 확인하세요.	Revise el nombre, host, usuario, puerto (1–65535) y las rutas.	Check the server name, host, user, port (1–65535) and file paths.
+invalidInterval	请输入整数。显卡 5–86400 秒，硬盘 15–86400 秒。	請輸入整數。顯示卡為 5 至 86400 秒，磁碟為 15 至 86400 秒。	請輸入整數。顯示卡為 5 到 86400 秒，磁碟為 15 到 86400 秒。	Entiers uniquement : GPU 5–86400 s, disques 15–86400 s.	Ganze Zahlen: GPU 5–86400 s, Speicher 15–86400 s.	整数を入力してください。GPU 5～86400 秒、ディスク 15～86400 秒。	정수로 입력하세요. GPU 5–86400초, 디스크 15–86400초.	Use enteros: GPU 5–86400 s, disco 15–86400 s.	Use whole numbers: GPU 5–86400 s, disk 15–86400 s.
+sshHelp	请先在终端核对 SSH 主机指纹并确认可用密钥登录。保存后，在服务器卡片上点击“安装 / 修复采样”。	請先在終端機核對 SSH 主機金鑰指紋，並確認可用金鑰登入。儲存後，在伺服器卡片按「安裝／修復收集程式」。	請先在終端機核對 SSH 主機金鑰指紋，並確認能以金鑰登入。儲存後，在伺服器卡片上按一下「安裝／修復收集程式」。	Vérifiez l’empreinte SSH et la connexion par clé. Après enregistrement, cliquez sur Installer / réparer sur la carte du serveur.	SSH-Fingerabdruck und Schlüsselanmeldung prüfen. Nach dem Speichern den Sammler auf der Serverkarte installieren.	端末で SSH ホスト鍵の指紋と鍵認証を確認し、保存後にサーバーカードから収集機能を導入してください。	먼저 SSH 호스트 지문과 키 로그인을 확인하고 저장한 뒤 서버 카드에서 수집기를 설치하세요.	Verifique la huella SSH y el acceso por clave. Tras guardar, instale el agente desde la tarjeta del servidor.	Use a verified SSH host and key-based login. After saving, select Install / repair on the server card.
+Close	关闭	關閉	關閉	Fermer	Schließen	閉じる	닫기	Cerrar	Close
+muteHint	点击关闭本次运行空卡提示	按此關閉今次執行期間的閒置顯示卡提示	按一下即可關閉本次執行期間的閒置顯示卡通知	Cliquez pour désactiver les alertes de GPU libres pour cette session.	Klicken, um Hinweise auf freie GPUs für diese Sitzung auszuschalten.	クリックすると、今回の起動中は空き GPU の通知を停止します。	클릭하면 이번 실행 중에는 유휴 GPU 알림을 끕니다.	Haz clic para desactivar los avisos de GPU libres durante esta sesión.	Click to mute idle GPU alerts for this session.
+resumeHint	恢复本次运行的通知。	恢復今次執行期間的通知。	繼續接收本次執行期間的通知。	Réactiver les notifications pour cette session.	Benachrichtigungen für diese Sitzung wieder aktivieren.	今回の起動中の通知を再開します。	이번 실행의 알림을 다시 켭니다.	Vuelve a activar las notificaciones para esta sesión.	Resume notifications for this session.
+Maximum transparency	最大透明度（%）	最高透明度（%）	最大透明度（%）	Transparence maximale (%)	Maximale Transparenz (%)	最大透明度（%）	최대 투명도 (%)	Transparencia máxima (%)	Maximum transparency (%)
+opacityRange	上限请输入 0 到 100 的整数，背景透明度请输入 0 到上限之间的数值。	上限請輸入 0 至 100 的整數，背景透明度須介乎 0 與上限之間。	上限請輸入 0 到 100 的整數，背景透明度須介於 0 至上限。	La limite doit être un entier de 0 à 100. Choisissez une transparence comprise entre 0 et cette limite.	Die Obergrenze muss eine ganze Zahl von 0 bis 100 sein. Die Transparenz muss zwischen 0 und der Obergrenze liegen.	上限は 0～100 の整数、背景の透明度は 0～上限の値を入力してください。	상한은 0~100의 정수로, 배경 투명도는 0부터 상한 사이의 값으로 입력하세요.	Introduce un límite entero de 0 a 100 y una transparencia entre 0 y ese límite.	Enter a whole-number maximum from 0 to 100 and a transparency from 0 to that maximum.
+endpointHelp	例如 192.0.2.10:2222 或 [2001:db8::10]:2222。若另填端口，两处须一致。	例如 192.0.2.10:2222 或 [2001:db8::10]:2222。另填的連接埠須與位址相同。	例如 192.0.2.10:2222 或 [2001:db8::10]:2222。若另填連接埠，兩處必須相同。	Exemples : 192.0.2.10:2222 ou [2001:db8::10]:2222. Si le port est aussi indiqué séparément, il doit être identique.	Beispiele: 192.0.2.10:2222 oder [2001:db8::10]:2222. Ein separat angegebener Port muss übereinstimmen.	例：192.0.2.10:2222、[2001:db8::10]:2222。別欄にもポートを入力する場合は同じ値を指定してください。	예: 192.0.2.10:2222 또는 [2001:db8::10]:2222. 포트를 따로 입력할 경우 같은 값을 사용하세요.	Ejemplos: 192.0.2.10:2222 o [2001:db8::10]:2222. Si también indicas el puerto por separado, debe coincidir.	Examples: 192.0.2.10:2222 or [2001:db8::10]:2222. If you also enter a separate port, both must match.
+Tray mute	关闭通知	關閉通知	關閉通知	Désactiver les notifications	Benachrichtigungen ausschalten	通知をオフにする	알림 끄기	Desactivar notificaciones	Turn off notifications
+Tray unmute	恢复通知	恢復通知	恢復通知	Réactiver les notifications	Benachrichtigungen einschalten	通知を再開する	알림 다시 켜기	Reactivar notificaciones	Resume notifications
