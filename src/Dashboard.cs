@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Controls.Primitives;
 using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shell;
@@ -25,6 +26,14 @@ class GlassBoard : Window {
     readonly TextBlock summary=Text("",13,Gray);
     readonly Dictionary<string,Button> buttons=new Dictionary<string,Button>();
     readonly Action<string> command;
+    readonly Popup processPopup=new Popup{Placement=PlacementMode.Custom,AllowsTransparency=true};
+    readonly TextBlock processTitle=Text("",13,White);
+    readonly StackPanel processList=new StackPanel();
+    Button processAnchor;
+    string processServer;
+    int processIndex;
+    string processStatus;
+    Tuple<string,string>[] processRows=new Tuple<string,string>[0];
     internal static readonly ControlTemplate ButtonShell=(ControlTemplate)XamlReader.Parse(
         "<ControlTemplate xmlns='http://schemas.microsoft.com/winfx/2006/xaml/presentation' xmlns:x='http://schemas.microsoft.com/winfx/2006/xaml' TargetType='Button'><Grid><Canvas IsHitTestVisible='False'><Path x:Name='shell' Width='{Binding ActualWidth, RelativeSource={RelativeSource TemplatedParent}}' Height='{Binding ActualHeight, RelativeSource={RelativeSource TemplatedParent}}' Stretch='Fill' Data='M0,0 L95,0 100,5 100,30 5,30 0,25 Z' Fill='{TemplateBinding Background}' Stroke='{TemplateBinding BorderBrush}'/></Canvas><Border Background='Transparent' Padding='{TemplateBinding Padding}'><ContentPresenter HorizontalAlignment='Center' VerticalAlignment='Center'/></Border></Grid><ControlTemplate.Triggers><Trigger Property='IsMouseOver' Value='True'><Setter TargetName='shell' Property='Stroke' Value='#C4E5E8EC'/></Trigger><Trigger Property='IsKeyboardFocused' Value='True'><Setter TargetName='shell' Property='Stroke' Value='#FFF6F7FA'/></Trigger><Trigger Property='IsPressed' Value='True'><Setter TargetName='shell' Property='Opacity' Value='0.75'/></Trigger><Trigger Property='IsEnabled' Value='False'><Setter TargetName='shell' Property='Opacity' Value='0.5'/></Trigger></ControlTemplate.Triggers></ControlTemplate>");
     Grid tint;
@@ -137,10 +146,31 @@ class GlassBoard : Window {
         Btn("gpu-now",L.T("Refresh GPUs"),actions,true);Btn("disk-now",L.T("Refresh storage"),actions,true);
         body.ColumnDefinitions.Add(new ColumnDefinition());body.ColumnDefinitions.Add(new ColumnDefinition());
         var scroll=new ScrollViewer{VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled,Content=body};
-        layout.Children.Add(scroll);Select(false);
+        layout.Children.Add(scroll);
+        var bubbleContent=new StackPanel();
+        processTitle.FontWeight=FontWeights.SemiBold;
+        processTitle.Margin=new Thickness(0,0,0,6);
+        bubbleContent.Children.Add(processTitle);
+        bubbleContent.Children.Add(new ScrollViewer{Content=processList,MaxHeight=192,
+            VerticalScrollBarVisibility=ScrollBarVisibility.Auto,HorizontalScrollBarVisibility=ScrollBarVisibility.Disabled});
+        processPopup.Child=new Border{Width=308,Padding=new Thickness(10,8,10,8),CornerRadius=new CornerRadius(6),
+            Background=B("#F3242A32"),BorderBrush=B("#77969FAB"),BorderThickness=new Thickness(1),Child=bubbleContent};
+        processPopup.CustomPopupPlacementCallback=(bubble,anchor,offset)=>new[]{
+            new CustomPopupPlacement(new Point(0,anchor.Height+4),PopupPrimaryAxis.Horizontal),
+            new CustomPopupPlacement(new Point(0,-bubble.Height-4),PopupPrimaryAxis.Horizontal)};
+        shell.Children.Add(processPopup);
+        PreviewMouseDown+=(s,e)=>{if(processAnchor!=null&&!processAnchor.IsMouseOver&&!processPopup.IsMouseOver)CloseProcesses();};
+        PreviewKeyDown+=(s,e)=>{if(e.Key==Key.Escape&&processPopup.IsOpen){CloseProcesses();e.Handled=true;}};
+        Deactivated+=(s,e)=>CloseProcesses();
+        LocationChanged+=(s,e)=>CloseProcesses();
+        SizeChanged+=(s,e)=>CloseProcesses();
+        IsVisibleChanged+=(s,e)=>{if(!IsVisible)CloseProcesses();};
+        scroll.ScrollChanged+=(s,e)=>{if(e.VerticalChange!=0)CloseProcesses();};
+        Select(false);
     }
     static Color BColor(string hex){return (Color)ColorConverter.ConvertFromString(hex);}
     public void Select(bool storage) {
+        CloseProcesses();
         disk=storage;lastKey=null;
         foreach(var k in new[]{"gpu-now","disk-now"})
             buttons[k].Visibility=(k.StartsWith("disk")==disk)?Visibility.Visible:Visibility.Collapsed;
@@ -203,6 +233,69 @@ class GlassBoard : Window {
     static Border Line(UIElement child,int height) {
         return new Border{Height=height,Child=child,BorderBrush=B("#16DDEAF3"),BorderThickness=new Thickness(0,0,0,1)};
     }
+    Button ProcessButton(Feed feed,Card card) {
+        string caption=L.T("GPU processes");
+        var button=new Button{Width=22,Height=22,Margin=new Thickness(0,0,5,0),ToolTip=caption,
+            Template=ButtonShell,Foreground=B(Gray),Background=B("#10FFFFFF"),BorderBrush=B("#38D3D5E0"),
+            Content=new System.Windows.Shapes.Path{
+                Width=10,Height=8,Stretch=Stretch.Uniform,Stroke=B(Gray),StrokeThickness=1.15,IsHitTestVisible=false,
+                Data=Geometry.Parse("M0,0 H1 M3.5,0 H10 M0,4 H1 M3.5,4 H10 M0,8 H1 M3.5,8 H10")}};
+        System.Windows.Automation.AutomationProperties.SetName(button,"GPU "+card.index.ToString("D2")+" · "+caption);
+        button.Click+=(s,e)=>{
+            if(processAnchor==button){CloseProcesses();return;}
+            CloseProcesses();
+            processServer=feed.server.Id;
+            processIndex=card.index;
+            processTitle.Text="GPU "+card.index.ToString("D2")+" · "+caption;
+            AnchorProcesses(button,card);
+            processPopup.IsOpen=true;
+        };
+        return button;
+    }
+    void AnchorProcesses(Button button,Card card) {
+        bool restoreFocus=processAnchor!=null&&processAnchor.IsKeyboardFocused;
+        processAnchor=button;
+        processAnchor.Background=B("#35DFE3E8");
+        processPopup.PlacementTarget=button;
+        if(restoreFocus)button.Focus();
+
+        string status=card.pids==0?L.T("No GPU processes"):card.processes==null?L.T("Update GPU agent for names"):null;
+        var rows=status!=null?new Tuple<string,string>[0]:card.processes.Select(process=>Tuple.Create(
+            String.IsNullOrWhiteSpace(process.name)?L.T("Process name unavailable"):process.name,
+            String.IsNullOrWhiteSpace(process.user)?L.T("Process owner unavailable"):process.user)).ToArray();
+        if(processStatus==status&&processRows.SequenceEqual(rows))return;
+        processStatus=status;
+        processRows=rows;
+        processList.Children.Clear();
+        if(status!=null){
+            processList.Children.Add(ProcessText(status,12,Gray));
+            return;
+        }
+        processList.Children.Add(ProcessRow(L.T("Process name"),L.T("Process owner"),true));
+        foreach(var row in rows)processList.Children.Add(ProcessRow(row.Item1,row.Item2,false));
+    }
+    static Grid ProcessRow(string name,string user,bool heading) {
+        var row=Columns(-1.5,-1);
+        Put(row,ProcessText(name,heading?11:12,heading?Gray:White),0);
+        Put(row,ProcessText(user,heading?11:12,Gray),1);
+        return row;
+    }
+    static TextBlock ProcessText(string content,double size,string color) {
+        var label=Text(content,size,color);
+        label.TextTrimming=TextTrimming.None;
+        label.TextWrapping=TextWrapping.Wrap;
+        label.VerticalAlignment=VerticalAlignment.Top;
+        label.Margin=new Thickness(0,1,6,3);
+        return label;
+    }
+    void CloseProcesses() {
+        if(processAnchor==null)return;
+        processPopup.IsOpen=false;
+        processPopup.PlacementTarget=null;
+        processAnchor.Background=B("#10FFFFFF");
+        processAnchor=null;
+        processServer=null;
+    }
     void Map(Feed[] feeds, bool[] fresh) {
         var key=String.Join("/",feeds.Select(f=>f.name))+"|"+String.Join("/",feeds.Select((f,i)=>fresh[i]?String.Join(",",f.snapshot.cards.Select(c=>c.util+"-"+c.free_since+"-"+c.used)):"?"));
         if(key==mapKey)return;mapKey=key;map.Children.Clear();
@@ -232,11 +325,14 @@ class GlassBoard : Window {
         summary.Text=L.F("summary",online,feeds.Length,free);
         if(key==lastKey)return;lastKey=key;body.Children.Clear();body.RowDefinitions.Clear();
         if(feeds.Length==0){
+            CloseProcesses();
             var empty=new StackPanel{Margin=new Thickness(16,30,16,24)};
             empty.Children.Add(Text(L.T("No servers configured"),21,White));
             empty.Children.Add(Text(L.T("Open Settings to add your first SSH server."),14,Gray));
             Grid.SetColumnSpan(empty,2);body.Children.Add(empty);return;
         }
+        Button nextProcessAnchor=null;
+        Card nextProcessCard=null;
         for(int j=0;j<feeds.Length;j++){
             var f=feeds[j];var list=new StackPanel();
             var box=new Grid{VerticalAlignment=VerticalAlignment.Top};
@@ -247,20 +343,29 @@ class GlassBoard : Window {
             var top=Columns(-1,86);top.Height=34;list.Children.Add(top);
             var host=Text(feeds[j].name,23,White);host.FontFamily=new FontFamily("Bahnschrift SemiCondensed, Segoe UI");host.FontWeight=FontWeights.SemiBold;Put(top,host,0);
             var src=disk?f.storage:f.snapshot;var time=Text(src==null?L.T("Waiting"):Stamp(src.at),13,Gray,true);time.HorizontalAlignment=HorizontalAlignment.Right;Put(top,time,1);
-            double[] widths=disk?new double[]{-1.35,-1.02,-1.12,-.95}:new double[]{34,-1.32,-1.05,-.75};
+            double[] widths=disk?new double[]{-1.35,-1.02,-1.12,-.95}:new double[]{61,-1.32,-1.05,-.75};
             string[] titles=disk?new[]{L.T("Mount / type"),L.T("Available"),L.T("Used / total"),L.T("Usage")}:new[]{"GPU",L.T("Users"),L.T("VRAM used"),L.T("Utilization")};
             var columns=Columns(widths);for(int i=0;i<titles.Length;i++)Put(columns,Text(titles[i],11.5,Gray),i);
             list.Children.Add(Line(columns,30));
             if(!disk){
-                for(int i=0;i<(fresh[j]?feeds[j].snapshot.cards.Length:0);i++){
-                    var c=fresh[j]?f.snapshot.cards[i]:null;var r=Columns(widths);
-                    Put(r,Text(i.ToString("D2"),15,White,true),0);
+                foreach(var c in fresh[j]?f.snapshot.cards:new Card[0]){
+                    var r=Columns(widths);
+                    var gpu=new StackPanel{Orientation=Orientation.Horizontal};
+                    var number=Text(c.index.ToString("D2"),15,White,true);number.Width=34;
+                    gpu.Children.Add(number);
+                    var processButton=ProcessButton(f,c);
+                    gpu.Children.Add(processButton);
+                    Put(r,gpu,0);
+                    if(processServer==f.server.Id&&processIndex==c.index){
+                        nextProcessAnchor=processButton;
+                        nextProcessCard=c;
+                    }
                     var info=new StackPanel{VerticalAlignment=VerticalAlignment.Center,Margin=new Thickness(0,0,6,0)};
-                    string users=c==null?"—":c.pids==0?"—":c.users;
+                    string users=c.pids==0?"—":c.users;
                     var account=Text(users,13,White);account.ToolTip=users;info.Children.Add(account);
-                    info.Children.Add(Text(c==null?L.T("Unknown"):c.free_since>0?L.T("Idle"):c.pids>0?L.T("In use"):L.T("Pending"),11,c!=null&&c.free_since>0?"#FF91E6A4":Gray));Put(r,info,1);
-                    Put(r,Meter(c==null?"—":c.used.ToString("N0")+" MiB",c==null?0:c.used/(double)Math.Max(1,c.total)),2);
-                    Put(r,Meter(c==null?"—":c.util+"%",c==null?0:c.util/100.0),3);list.Children.Add(Line(r,48));
+                    info.Children.Add(Text(c.free_since>0?L.T("Idle"):c.pids>0?L.T("In use"):L.T("Pending"),11,c.free_since>0?"#FF91E6A4":Gray));Put(r,info,1);
+                    Put(r,Meter(c.used.ToString("N0")+" MiB",c.used/(double)Math.Max(1,c.total)),2);
+                    Put(r,Meter(c.util+"%",c.util/100.0),3);list.Children.Add(Line(r,48));
                 }
             } else if(src!=null && src.disks!=null){
                 foreach(var d in src.disks){
@@ -283,6 +388,8 @@ class GlassBoard : Window {
             var query=Btn("query-"+action,L.T("Refresh"),tools);query.IsEnabled=!f.busy;buttons.Remove("query-"+action);
             var footer=Text(details.Trim(),12,Gray);footer.Margin=new Thickness(0,10,0,0);footer.TextWrapping=TextWrapping.Wrap;footer.ToolTip=details;list.Children.Add(footer);
         }
+        if(nextProcessAnchor==null)CloseProcesses();
+        else AnchorProcesses(nextProcessAnchor,nextProcessCard);
     }
     sealed class ModuleFrame : FrameworkElement {
         protected override void OnRender(DrawingContext dc) {

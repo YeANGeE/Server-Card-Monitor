@@ -10,6 +10,12 @@ A Windows tray app for monitoring NVIDIA GPUs and storage on Linux servers over 
 4. Save and click **Install / repair** on that server's card. It installs the bundled agent under `~/.local/share/spectrum-resource-monitor` using your SSH account. No sudo is needed. Linux requires Python 3.7+, a compatible NVIDIA driver with recent NVML memory and process APIs, GNU df, and util-linux flock. Remote diagnostics from SSH, NVML and the operating system are shown verbatim.
 5. Click **Refresh** for one server or use the page-level refresh button for all servers. The storage page has its own repair and refresh actions. Close the window to keep monitoring in the tray. Double-click the tray icon to reopen, or select **Exit** from its menu.
 
+## GPU processes
+
+Click the list button next to a GPU number to see the processes on that card and the Linux account that owns each process. The popover updates when the next GPU sample arrives. Executable and identifiable script names retain their original extensions.
+
+If you are upgrading from an earlier version, click **Install / repair** on each server in the GPU view to update its agent.
+
 ## Preferences and alerts
 
 Settings has sliders and matching editable number fields. Both inputs change the same value. GPU sampling defaults to 30 seconds (range 5–86400), storage sampling to 300 seconds (15–86400), background transparency to 14% with a 50% maximum by default. Set the maximum from 0 to 100%. The transparency slider divides the selected range into 100 equal steps. Typed values round to the nearest step; a zero maximum sets transparency to zero. Save applies the intervals to configured agents and remembers the settings. Cancel discards edits. The SSH port can also be entered or adjusted with a slider; leave it blank to inherit the SSH profile. Future numeric preferences should use the same NumericSetting control in Settings.

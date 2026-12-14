@@ -11,10 +11,16 @@ using System.Windows.Threading;
 using Microsoft.Win32;
 using Forms=System.Windows.Forms;
 [assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
-[assembly: System.Reflection.AssemblyVersion("1.0.0.0")]
+[assembly: System.Reflection.AssemblyVersion("1.1.0.0")]
 [assembly: System.Reflection.AssemblyProduct("Spectrum Resource Monitor")]
 
-public class Card { public int index, used, total, util, pids; public long free_since; public string users; }
+public class Card {
+    public int index, used, total, util, pids;
+    public long free_since;
+    public string users;
+    public GpuProcess[] processes;
+}
+public sealed class GpuProcess { public string name, user; }
 public class Disk { public string mount,kind,error; public long total,used,avail; public int percent; }
 public class Snapshot { public long at; public string error; public Card[] cards; public Disk[] disks; }
 public class Report { public Snapshot gpu,disk; }

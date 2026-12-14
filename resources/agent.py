@@ -50,13 +50,71 @@ def process_ids(read, handle):
         return {p.pid for p in processes[:count.value]}
 
 
+SCRIPT_SUFFIXES = {
+    "bash": {".sh", ".bash"}, "sh": {".sh"}, "dash": {".sh"}, "zsh": {".sh", ".zsh"},
+    "node": {".js", ".cjs", ".mjs"}, "nodejs": {".js", ".cjs", ".mjs"},
+    "Rscript": {".r"}, "julia": {".jl"}, "perl": {".pl"}, "ruby": {".rb"}, "php": {".php"},
+}
+PYTHON_FLAG = re.compile(r"-(?:[bBEsSIPquvx]+|O{1,2})$")
+
+
+def script_name(proc, executable):
+    python = re.fullmatch(r"python(?:\d+(?:\.\d+)*)?", executable)
+    suffixes = {".py", ".pyw"} if python else SCRIPT_SUFFIXES.get(executable)
+    if not suffixes:
+        return None
+    try:
+        with (proc / "cmdline").open("rb") as command:
+            args = command.read(8192).split(b"\0")[1:-1]
+    except OSError:
+        return None
+    for raw in args:
+        arg = os.fsdecode(raw)
+        if python and PYTHON_FLAG.fullmatch(arg):
+            continue
+        if arg.startswith("-"):
+            return None
+        name = Path(arg).name
+        return name if Path(name).suffix.lower() in suffixes else None
+    return None
+
+
+def process_name(proc):
+    try:
+        name = Path(os.readlink(proc / "exe")).name
+        if name.endswith(" (deleted)"):
+            name = name[:-len(" (deleted)")]
+    except OSError:
+        try:
+            name = (proc / "comm").read_text(encoding="utf-8", errors="replace")
+        except OSError:
+            return None
+    name = name.rstrip("\n")
+    name = script_name(proc, name) or name
+    return "".join(char if char.isprintable() else " " for char in name).strip() or None
+
+
+def process_owner(proc, names):
+    try:
+        lines = (proc / "status").read_text(encoding="utf-8", errors="replace").splitlines()
+        uid = int(next(line.split()[2] for line in lines if line.startswith("Uid:")))
+    except (OSError, StopIteration, IndexError, ValueError):
+        return None
+    if uid not in names:
+        try:
+            names[uid] = pwd.getpwuid(uid).pw_name
+        except KeyError:
+            names[uid] = "UID " + str(uid)
+    return names[uid]
+
+
 def probe():
     lib = C.CDLL("libnvidia-ml.so.1")
     check(lib.nvmlInit_v2())
     try:
         count = C.c_uint()
         check(lib.nvmlDeviceGetCount_v2(C.byref(count)))
-        cards, names = [], {}
+        cards, names, processes = [], {}, {}
         for i in range(count.value):
             handle, util, mem = C.c_void_p(), Utilization(), MemoryV2()
             mem.version = C.sizeof(mem) | (2 << 24)
@@ -66,17 +124,16 @@ def probe():
             pids = process_ids(lib.nvmlDeviceGetComputeRunningProcesses_v3, handle)
             pids |= process_ids(lib.nvmlDeviceGetGraphicsRunningProcesses_v3, handle)
             owners = set()
-            for pid in pids:
-                try:
-                    lines = (Path("/proc") / str(pid) / "status").read_text().splitlines()
-                    uid = int(next(l.split()[2] for l in lines if l.startswith("Uid:")))
-                    if uid not in names:
-                        names[uid] = pwd.getpwuid(uid).pw_name
-                    owners.add(names[uid])
-                except (OSError, KeyError, StopIteration):
-                    owners.add("?")
+            card_processes = []
+            for pid in sorted(pids):
+                proc = Path("/proc") / str(pid)
+                if pid not in processes:
+                    processes[pid] = dict(name=process_name(proc), user=process_owner(proc, names))
+                process = processes[pid]
+                card_processes.append(process)
+                owners.add(process["user"] or "?")
             cards.append(dict(index=i, total=mem.total // 1048576, used=mem.used // 1048576, util=util.gpu,
-                              pids=len(pids), users=", ".join(sorted(owners))))
+                              pids=len(pids), users=", ".join(sorted(owners)), processes=card_processes))
         return cards
     finally:
         lib.nvmlShutdown()
